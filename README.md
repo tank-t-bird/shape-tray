@@ -2,7 +2,7 @@
 
 Browse pictures of LDraw parts, even if you don’t know the part name or number. Use the checkboxes to find pieces by shape, surface, connection type or color. Select a piece to rotate it and see the underside, then save it to your shortlist. You can download your shortlist as a spreadsheet or a 3D model.
 
-![Shape Tray running in Firefox with large blue part previews and shape filters](docs/shape-tray.png)
+![Shape Tray showing large blue part previews and shape filters](docs/shape-tray.png)
 
 ## Start on Windows
 
@@ -12,7 +12,7 @@ For the portable Windows x64 build, extract **Shape-Tray-Windows-x64.zip** to a 
 
 On first launch, Shape Tray downloads the official LDraw archive and two Rebrickable tables into the extracted folder's temp directory, then indexes the parts. Allow an internet connection, a few minutes, and at least 250 MB of free disk space. Subsequent launches reuse this data and work offline. If a download is interrupted, launch again to retry.
 
-Firefox opens at http://127.0.0.1:8764/. The launcher uses the default browser when it cannot locate Firefox.
+Shape Tray opens in your browser at http://127.0.0.1:8764/.
 
 ## Run from source
 
