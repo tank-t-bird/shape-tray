@@ -1,6 +1,6 @@
 ﻿# Shape Tray
 
-Scan a grid of LDraw parts by shape, surface, connection or production color. Rotate a part to inspect it, save it to a shortlist, then export the list or geometry.
+Browse pictures of LDraw parts, even if you don’t know the part name or number. Use the checkboxes to find pieces by shape, surface, connection type or color. Select a piece to rotate it and see the underside, then save it to your shortlist. You can download your shortlist as a spreadsheet or a 3D model.
 
 ![Shape Tray running in Firefox with large blue part previews and shape filters](docs/shape-tray.png)
 
