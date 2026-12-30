@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape Tray</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><header><img class="wordmark" src="wordmark.png" alt="Shape Tray">
+<nav aria-label="Collection"><button id="all" aria-pressed="true">Library</button><button id="saved" aria-pressed="false">Shortlist <b id="savedCount">0</b></button></nav></header>
+<div class="layout"><aside aria-label="Filters"><label class="search"><input id="search" type="search" aria-label="Find a part by name or number" placeholder="Search parts…"></label><div id="filters"></div>
+<button id="reset">Reset filters</button>
+<small>Shape and feature tags come from part descriptions. Production colors come from matching set inventories.</small>
+</aside><main><div class="top"><div><h1 id="heading">Parts library</h1><p id="count" role="status">Loading catalog…</p></div>
+<div class="settings"><label class="size">Thumbnail size <input aria-label="Thumbnail size" id="size" type="range" min="170" max="420" value="320"></label>
+<label>Preview color <input type="color" id="paint" value="#0055bf"></label>
+<div id="presets" role="group" aria-label="Preview color presets" hidden></div>
+</div></div>
+<div id="exports" hidden>
+  <label>Export full shortlist <select id="format"><option value="csv">CSV · Parts list</option><option value="mpd">MPD · LDraw model</option><option value="glb">GLB · 3D geometry</option></select></label>
+  <button id="download">Download</button> <small id="exportStatus" role="status"></small>
+</div>
+<div id="chips"></div><div id="grid"></div><button id="more" hidden>Show more parts</button>
+<footer>Geometry by LDraw contributors · <a href="/api/credits">LDraw credits</a> · <a href="https://rebrickable.com/downloads/">Rebrickable inventories</a></footer></main></div>
+<dialog id="detail"><div class="row"><span id="meta"></span><button id="close" aria-label="Close part preview">Close ×</button></div><h2 id="title"></h2>
+<div id="stage" tabindex="0" aria-label="3D part preview. Drag or use arrow keys to rotate."></div>
+<label class="saved-color">Shortlist color <select id="partColor"></select></label>
+<div class="row"><small>Drag or use arrow keys to rotate</small><button id="home">Reset view</button></div><p id="details"></p><details><summary>Known production colors</summary><p id="known"></p></details><button id="save"></button></dialog>
+<script type="module" src="app.js"></script></body></html>

@@ -1,0 +1,38 @@
+# Local work and generated deliverables
+/temp/*
+!/temp/.gitkeep
+/output/*
+!/output/.gitkeep
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# OS files, caches and logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+
+# Local project-template handoff and recovery tools
+/AGENTS.md
+/STATUS.md
+/TASKS.md
+/docs/PLAN.md
+/docs/DECISIONS.md
+/docs/REFERENCES.md
+/tools/Checkpoint.ps1
+/tools/Resume-Project.ps1
+**/.gitkeep

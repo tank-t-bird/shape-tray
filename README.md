@@ -1,0 +1,42 @@
+﻿# Shape Tray
+
+Scan a grid of LDraw parts by shape, surface, connection or production color. Rotate a part to inspect it, save it to a shortlist, then export the list or geometry.
+
+![Shape Tray running in Firefox with large blue part previews and shape filters](docs/shape-tray.png)
+
+## Start on Windows
+
+For the portable Windows x64 build, extract **Shape-Tray-Windows-x64.zip** to a writable folder and double-click **Open Shape Tray.exe**. A private Python runtime is included. Keep the console open while browsing and close it to stop the server.
+
+On first launch, Shape Tray downloads the official LDraw archive and two Rebrickable tables into the extracted folder's temp directory, then indexes the parts. Allow an internet connection, a few minutes, and at least 250 MB of free disk space. Subsequent launches reuse this data and work offline. If a download is interrupted, launch again to retry.
+
+Firefox opens at http://127.0.0.1:8764/. The launcher uses the default browser when it cannot locate Firefox.
+
+## Run from source
+
+Install Python 3.10 or newer. From the project directory run:
+
+~~~sh
+python src/server.py --open
+~~~
+
+Windows users with Python on PATH can also double-click **Open Parts Browser.cmd**. The application uses the Python standard library and bundled JavaScript modules. To build the Windows ZIP from a Git checkout on Windows x64, run:
+
+~~~sh
+python tools/build_windows.py
+~~~
+
+The build uses the Windows .NET Framework C# compiler and writes the ZIP to output/.
+
+## Browse and export
+
+- Tick any combination of filters. Selections within a group match any selected value, and each selected group must match.
+- Adjust thumbnail size or preview color. Checking an **Available in** color adds a preview swatch.
+- Open a card and drag or use the arrow keys to rotate. Choose an optional shortlist color and click **Save to shortlist**. The shortlist stays in the current browser profile.
+- Open **Shortlist** to download CSV, packed LDraw MPD or GLB. Each download includes all saved parts. Geometry exports arrange them side by side. Saved colors specify RGB appearance.
+
+Shape and feature tags are inferred from descriptions. Production colors come from exact part-number matches in inventories. An empty match means color coverage is unknown. Texture-map decorations may be incomplete.
+
+## Credits and license
+
+Shape Tray code is MIT licensed, copyright 2026 tank-t-bird. The bundled renderer, runtime and downloaded datasets have their own notices. [Project license](LICENSE) · [Third-party credits](THIRD-PARTY.md)

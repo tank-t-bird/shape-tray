@@ -1,0 +1,9 @@
+# Changelog
+
+Implemented the offline-capable Firefox catalog, interactive grid, LDraw inspector and persistent shortlist.
+
+Added preview-color presets for checked production colors.
+
+Applied the Shape Tray artwork, tray cards, filter panels and underlined navigation.
+
+Added optional shortlist colors and CSV, packed LDraw MPD and binary glTF downloads.
