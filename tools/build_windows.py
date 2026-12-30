@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(dir=cache) as tmp:
     exe = work / "Open Shape Tray.exe"
     compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     subprocess.run([compiler, "/nologo", "/target:winexe", "/platform:x64", "/optimize+", f"/out:{exe}",
-                    ROOT / "tools/ShapeTray.cs"], check=True)
+                    f"/win32icon:{ROOT / 'assets/shape-tray.ico'}", ROOT / "tools/ShapeTray.cs"], check=True)
     package = work / "Shape-Tray-Windows-x64.zip"
     with ZipFile(package, "w", ZIP_DEFLATED) as bundle, ZipFile(archive) as python:
         bundle.write(exe, exe.name)

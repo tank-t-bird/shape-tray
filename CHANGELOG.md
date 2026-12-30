@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+The Windows launcher now uses Shape Tray’s waving brick mascot as its icon, with nine sizes for Windows Explorer and desktop shortcuts.
+
 ## 0.1.1
 
 Launching Shape Tray again reuses its parts server and console. The console shows how to reopen the browser or stop the server. Routine successful requests stay out of the log.
