@@ -1,0 +1,25 @@
+name: Build Windows ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Windows x64 package
+        run: python tools/build_windows.py
+      - name: Verify first launch, part geometry and offline restart
+        run: python tests/check_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shape-tray-windows-x64
+          path: output/Shape-Tray-Windows-x64.zip
+          if-no-files-found: error

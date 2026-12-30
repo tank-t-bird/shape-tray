@@ -6,6 +6,8 @@ Scan a grid of LDraw parts by shape, surface, connection or production color. Ro
 
 ## Start on Windows
 
+[Download the Windows x64 ZIP from GitHub Releases](https://github.com/tank-t-bird/shape-tray/releases/latest/download/Shape-Tray-Windows-x64.zip)
+
 For the portable Windows x64 build, extract **Shape-Tray-Windows-x64.zip** to a writable folder and double-click **Open Shape Tray.exe**. A private Python runtime is included. Keep the console open while browsing and close it to stop the server.
 
 On first launch, Shape Tray downloads the official LDraw archive and two Rebrickable tables into the extracted folder's temp directory, then indexes the parts. Allow an internet connection, a few minutes, and at least 250 MB of free disk space. Subsequent launches reuse this data and work offline. If a download is interrupted, launch again to retry.
