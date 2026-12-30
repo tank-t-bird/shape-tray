@@ -14,6 +14,8 @@ On first launch, Shape Tray downloads the official LDraw archive and two Rebrick
 
 Shape Tray opens in your browser at http://127.0.0.1:8764/.
 
+If you close the browser, launch Shape Tray again to reopen it using the same parts server. Its console shows the local address and stays open until you close it.
+
 ## Run from source
 
 Install Python 3.10 or newer. From the project directory run:

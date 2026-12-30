@@ -5,6 +5,7 @@ import gzip
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import webbrowser
@@ -14,7 +15,7 @@ from functools import lru_cache, partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
 
 SRC = Path(__file__).resolve().parent
 CACHE = SRC.parent / "temp"
@@ -105,6 +106,10 @@ class Library:
         return "\n".join(blocks).encode()
 
 class Handler(SimpleHTTPRequestHandler):
+    def log_request(self, code="-", size="-"):
+        if not isinstance(code, int) or code >= 400:
+            super().log_request(code, size)
+
     def do_GET(self):
         path = unquote(urlsplit(self.path).path)
         if path == "/api/catalog":
@@ -137,19 +142,41 @@ def launch():
             return
     webbrowser.open(URL)
 
+class LocalServer(ThreadingHTTPServer):
+    def server_bind(self):
+        if os.name == "nt":
+            # SO_REUSEADDR on Windows can give two processes the same listening port.
+            self.allow_reuse_address = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+def open_server_console():
+    import ctypes
+    kernel = ctypes.windll.kernel32
+    kernel.FreeConsole()
+    if not kernel.AllocConsole():
+        raise ctypes.WinError()
+    kernel.SetConsoleTitleW("Shape Tray - Parts server")
+    sys.stdout = open("CONOUT$", "w", encoding="utf-8", buffering=1)
+    sys.stderr = sys.stdout
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--open", action="store_true")
+    parser.add_argument("--launcher-console", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", PORT), partial(Handler, directory=str(SRC)))
+        server = LocalServer(("127.0.0.1", PORT), partial(Handler, directory=str(SRC)))
     except OSError:
-        with urlopen(URL + "api/catalog", timeout=5) as response:
+        local = build_opener(ProxyHandler({}))
+        with local.open(URL + "api/catalog", timeout=120) as response:
             if b'"parts"' not in response.read(60):
-                raise RuntimeError("Port 8764 is already in use")
+                raise RuntimeError(f"Port {PORT} is already in use")
         if args.open:
             launch()
         sys.exit(0)
+    if args.launcher_console and os.name == "nt":
+        open_server_console()
     CACHE.mkdir(exist_ok=True)
     for file, remote in DATA.items():
         if not (CACHE / file).exists():
@@ -168,7 +195,14 @@ if __name__ == "__main__":
                     raise OSError(f"Incomplete download of {file}. Relaunch to retry.")
             tmp.replace(CACHE / file)
     server.library = Library()
-    print("Parts browser ready at " + URL, flush=True)
+    print(
+        "\nShape Tray - Parts server is running\n\n"
+        "This server reads parts from disk and sends them to your browser as you browse.\n\n"
+        "Keep this window open while using Shape Tray.\n"
+        f"Reopen Shape Tray at {URL}\n"
+        "Close this window to stop the server.",
+        flush=True,
+    )
     if args.open:
         launch()
     server.serve_forever()

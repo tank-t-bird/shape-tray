@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+Launching Shape Tray again reuses its parts server and console. The console shows how to reopen the browser or stop the server. Routine successful requests stay out of the log.
+
 Implemented the offline-capable Firefox catalog, interactive grid, LDraw inspector and persistent shortlist.
 
 Added preview-color presets for checked production colors.

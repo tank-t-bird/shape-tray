@@ -26,6 +26,9 @@ def run(offline):
                 except OSError: time.sleep(.5)
             else: raise TimeoutError(log.read_text(errors="replace")[-1200:])
             assert len(rows)>1000 and any(p["id"]=="3001" and p["colors"] for p in rows)
+            subprocess.run([root/"Open Shape Tray.exe","--serve-only"], cwd=root, env=env,
+                           stdin=subprocess.DEVNULL, check=True, timeout=10)
+            assert proc.poll() is None, "Relaunch displaced the original server"
             with api.open(f"http://127.0.0.1:{port}/api/model/3001") as r: assert b"0 FILE 3001.dat" in r.read()
             print(("Offline restart" if offline else "Clean first launch"),len(rows),"parts",flush=True)
         finally:
