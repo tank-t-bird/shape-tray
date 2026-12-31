@@ -2,11 +2,17 @@
 
 Browse pictures of LDraw parts, even if you don’t know the part name or number. Use the checkboxes to find pieces by shape, surface, connection type or color. Select a piece to rotate it and see the underside, then save it to your shortlist. You can download your shortlist as a spreadsheet or a 3D model.
 
+**Platform support:** The ready-to-run download is for Windows x64. On macOS or Linux, you can try running Shape Tray from source with Python 3.10 or newer. Those platforms haven’t been tested yet.
+
 ![Shape Tray showing large blue part previews and shape filters](docs/shape-tray.png)
 
 ## Start on Windows
 
 [Download the Windows x64 ZIP from GitHub Releases](https://github.com/tank-t-bird/shape-tray/releases/latest/download/Shape-Tray-Windows-x64.zip)
+
+> **First time opening Shape Tray on Windows?** I haven’t digitally signed `Open Shape Tray.exe`, so Windows may show **“Windows protected your PC.”** Select **More info** to check the app name. If it’s `Open Shape Tray.exe`, you got the ZIP from the [official GitHub release](https://github.com/tank-t-bird/shape-tray/releases/latest), and you trust the download, select **Run anyway**.
+>
+> If **Run anyway** isn’t available or your antivirus reports a threat, stop there and leave your security settings on.
 
 For the portable Windows x64 build, extract **Shape-Tray-Windows-x64.zip** to a writable folder and double-click **Open Shape Tray.exe**. A private Python runtime is included. Keep the console open while browsing and close it to stop the server.
 
